@@ -164,6 +164,7 @@ nvm alias default 'lts/*'
 which zsh                        # /opt/homebrew/bin/zsh
 echo $SHELL                      # /opt/homebrew/bin/zsh
 nvim --version | head -1
+nvim --headless "+Lazy! sync" +qa   # instala plugins y compila avante (~2 min la primera vez)
 brew list | wc -l
 ssh -T git@github.com
 git log --show-signature -1      # en cualquier repo con commits firmados

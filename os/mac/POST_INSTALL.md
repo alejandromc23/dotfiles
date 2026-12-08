@@ -136,6 +136,12 @@ Los plugins (`claude-seo`, `swift-lsp`) se reinstalan solos al estar en `enabled
 2. Importar tu perfil/colores si los tenías guardados en `.itermcolors` (opcional).
 3. **Preferences → General → Preferences** → marcar "Load preferences from a custom folder or URL" y apuntar a donde guardes el `.plist` si decides versionarlo más adelante.
 
+Si usas también **Terminal.app**, su perfil necesita la misma fuente o nvim mostrará `?` en vez de iconos:
+
+```sh
+osascript -e 'tell application "Terminal" to set font name of settings set "Clear Dark" to "HackNFM-Regular"'
+```
+
 ## 7. NVM / Node
 
 `nvm` ya está en `Brewfile` y `exports.sh` lo inicializa. Instalar una versión:

@@ -53,13 +53,14 @@ return {
       provider = "copilot",
       auto_suggestions_provider = nil,
     },
-    build = "make",
+    build = "make", -- builds from source (needs cargo); prebuilt macOS libs link against /nix/store
     dependencies = {
       "zbirenbaum/copilot.lua", -- Required for copilot provider
       "nvim-treesitter/nvim-treesitter",
       "stevearc/dressing.nvim",
       "nvim-lua/plenary.nvim",
       "MunifTanjim/nui.nvim",
+      { "ColinKennedy/mega.cmdparse", dependencies = { "ColinKennedy/mega.logging" } },
       "hrsh7th/nvim-cmp",
       "nvim-tree/nvim-web-devicons",
       -- Optional:

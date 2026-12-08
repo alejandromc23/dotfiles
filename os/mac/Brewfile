@@ -8,6 +8,7 @@ brew "fzf"
 # Editor
 brew "neovim"
 brew "tree-sitter-cli" # parser builds for nvim-treesitter (main branch)
+brew "rust" # builds avante.nvim native libs (prebuilt macOS binaries are broken)
 brew "ripgrep"         # telescope live_grep
 brew "fd"              # telescope find_files
 

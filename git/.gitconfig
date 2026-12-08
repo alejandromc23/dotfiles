@@ -36,7 +36,7 @@
 	prompt = false
 
 [diff "json"]
-	textconv = python -m json.tool
+	textconv = python3 -m json.tool
 
 [diff "word"]
 	textconv = docx2txt

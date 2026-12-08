@@ -8,6 +8,8 @@ brew "fzf"
 # Editor
 brew "neovim"
 brew "tree-sitter-cli" # parser builds for nvim-treesitter (main branch)
+brew "ripgrep"         # telescope live_grep
+brew "fd"              # telescope find_files
 
 # Git / signing
 brew "gh"
@@ -18,6 +20,18 @@ brew "pinentry-mac"
 brew "nvm"
 brew "node"
 
+# Mobile (React Native / Expo / iOS)
+brew "openjdk"   # required by Maestro
+brew "cocoapods"
+brew "fastlane"
+
+# Media / misc CLI
+brew "ffmpeg"
+brew "yt-dlp"
+brew "whisper.cpp"
+brew "poppler"
+brew "cliclick"
+
 # Window management
 brew "koekeishiya/formulae/yabai"
 brew "koekeishiya/formulae/skhd"
@@ -27,3 +41,13 @@ cask "iterm2"
 cask "rectangle"
 cask "docker-desktop"
 cask "font-hack-nerd-font"
+
+# Apps
+cask "google-chrome"
+cask "slack"
+cask "discord"
+cask "spotify"
+cask "nordpass"
+cask "nordvpn"
+cask "claude"
+cask "capcut"

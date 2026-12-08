@@ -1,6 +1,6 @@
 # macOS Post-Install Steps
 
-`make setup-mac` deja instalado Homebrew, formulas/casks, zim, symlinks, Claude Code y clave SSH nueva. Lo que queda son pasos que requieren interacción o credenciales.
+`make setup-mac` deja instalado Homebrew, formulas/casks (CLI + apps), zim, symlinks, paquetes npm globales, Claude Code y clave SSH nueva. Lo que queda son pasos que requieren interacción o credenciales.
 
 ## 0. Bootstrap en el Mac nuevo
 
@@ -118,6 +118,18 @@ claude   # arranca el CLI y abre el flujo de login en navegador
 Si usas cuenta Anthropic Console (API): `claude login`.
 Si usas Claude.ai: elige esa opción en el flujo interactivo.
 
+La config de Claude Code **no** está en este repo (es público). Copiar desde el Mac viejo por AirDrop/USB:
+
+```sh
+# En el Mac viejo
+tar czf ~/Desktop/claude-config.tgz -C ~ .claude/settings.json .claude/skills .claude/projects/*/memory
+
+# En el Mac nuevo (después del primer `claude`)
+tar xzf ~/Desktop/claude-config.tgz -C ~ && rm ~/Desktop/claude-config.tgz
+```
+
+Los plugins (`claude-seo`, `swift-lsp`) se reinstalan solos al estar en `enabledPlugins` de `settings.json`; si no, `/plugin` dentro de Claude Code. El MCP de PostHog hay que volver a añadirlo (`claude mcp add`).
+
 ## 6. iTerm2
 
 1. **Preferences → Profiles → Text → Font** → `Hack Nerd Font` (instalada por Brewfile).
@@ -133,7 +145,14 @@ nvm install --lts
 nvm alias default 'lts/*'
 ```
 
-## 8. Comprobación final
+## 8. Apps que no instala el Brewfile
+
+- **Xcode** y **App Sprint ASO**: App Store. Tras instalar Xcode: `sudo xcodebuild -license accept`.
+- **Rive Early Access**: descarga desde rive.app.
+- **Maestro** (opcional, el PATH ya está en `.zshrc`): `curl -fsSL "https://get.maestro.mobile.dev" | bash`.
+- Iniciar sesión en Chrome, Slack, Discord, Spotify, NordPass, NordVPN, Claude, Docker, `gh auth login`.
+
+## 9. Comprobación final
 
 ```sh
 which zsh                        # /opt/homebrew/bin/zsh

@@ -28,6 +28,7 @@ fi
 ./installation/install-brew-bundle.sh
 ./installation/install-zim.sh
 ./symlinks/links.sh
+./installation/install-npm-globals.sh
 ./installation/install-claude-code.sh
 ./installation/install-ssh-key.sh
 

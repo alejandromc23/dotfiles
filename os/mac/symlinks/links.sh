@@ -37,6 +37,10 @@ link "$DOTFILES/git/.gitignore_global"  "$HOME/.gitignore_global"
 link "$DOTFILES/shell/zsh/.zshrc"   "$HOME/.zshrc"
 link "$DOTFILES/shell/zsh/.zshenv"  "$HOME/.zshenv"
 link "$DOTFILES/shell/zsh/.zimrc"   "$HOME/.zimrc"
+link "$DOTFILES/shell/zsh/.zprofile" "$HOME/.zprofile"
+
+# shell/init.sh sources this file; it is gitignored, so create it empty on a fresh clone
+touch "$DOTFILES/shell/private-exports.sh"
 
 # Neovim
 link "$DOTFILES/.config/nvim" "$HOME/.config/nvim"
